@@ -313,7 +313,7 @@
   secp256k1: true
   segfault-handler: true
   shared-git-hooks: true
-  sharp: false
+  sharp: true
   simple-git-hooks: true
   sleep: true
   slice2js: true
