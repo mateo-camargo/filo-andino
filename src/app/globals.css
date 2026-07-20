@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+/* ─── Filo Andino design tokens (mini design plan T-20260719-01) ───────────
+   Rebrand = swap this block only. Palette grounded in the product's world:
+   monte andino de noche, acero, brasa. */
+@theme {
+  --color-noche: #10140f; /* bg base */
+  --color-musgo: #1a2118; /* surface */
+  --color-hueso: #ede8dc; /* text on dark */
+  --color-piedra: #9aa394; /* muted */
+  --color-brasa: #e8611c; /* accent / CTA fill (dark text on it) */
+  --color-brasa-vivo: #f07a38; /* accent hover */
+  --color-kraft: #e7e2d3; /* light band bg */
+  --color-tinta: #191d17; /* text on light band */
+
+  --font-display: var(--font-anton);
+  --font-body: var(--font-barlow);
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--color-noche);
+  color: var(--color-hueso);
+  font-family: var(--font-body), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Hairline used by the editorial rows / proof strip */
+.hairline {
+  border-color: color-mix(in srgb, var(--color-hueso) 14%, transparent);
+}
+
+/* SVG noise texture (motion-prompts #8, section-texture variant) */
+.noise::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.13;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Display type helper — Anton needs tracking room at giant sizes */
+.display {
+  font-family: var(--font-display), system-ui, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 0.9;
+}
