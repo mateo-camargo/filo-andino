@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { FadeIn } from "@/components/motion-primitives";
 import { product } from "@/lib/site";
 
@@ -18,8 +18,7 @@ const framing: Record<string, string> = {
 };
 
 export function FunctionSelector() {
-  const [active, setActive] = useState(product.functions[0].id);
-  const reduced = useReducedMotion();
+  const [active, setActive] = useState<string>(product.functions[0].id);
   const current =
     product.functions.find((f) => f.id === active) ?? product.functions[0];
 
@@ -32,11 +31,11 @@ export function FunctionSelector() {
               key={current.id}
               src="/media/hero-hacha.jpg"
               alt={`Detalle: ${current.label}`}
-              initial={reduced ? false : { opacity: 0 }}
+              initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              exit={reduced ? undefined : { opacity: 0 }}
+              exit={{ opacity: 0 }}
               transition={{ duration: 0.4, ease: "easeOut" }}
-              className={`absolute inset-0 h-full w-full scale-110 object-cover ${framing[current.id]}`}
+              className={`rm absolute inset-0 h-full w-full scale-110 object-cover ${framing[current.id]}`}
               loading="lazy"
             />
           </AnimatePresence>
@@ -68,10 +67,10 @@ export function FunctionSelector() {
                   <AnimatePresence>
                     <motion.p
                       key={f.id}
-                      initial={reduced ? false : { opacity: 0, y: 8 }}
+                      initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.4, ease: "easeOut" }}
-                      className="pb-5 pr-4 text-base text-piedra"
+                      className="rm pb-5 pr-4 text-base text-piedra"
                     >
                       {f.copy}
                     </motion.p>

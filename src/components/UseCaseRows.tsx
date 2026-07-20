@@ -19,7 +19,7 @@ const rows = [
 
 export function UseCaseRows() {
   return (
-    <section className="bg-noche">
+    <section className="overflow-x-clip bg-noche">
       {rows.map((row, i) => (
         <div
           key={row.title}

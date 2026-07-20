@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { MotionConfig } from "motion/react";
 import { anton, barlow } from "@/lib/fonts";
 import { formatCop, product, site } from "@/lib/site";
 import "./globals.css";
@@ -23,7 +24,11 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="es" className={`${anton.variable} ${barlow.variable}`}>
-      <body>{children}</body>
+      <body>
+        {/* reducedMotion="user": motion disables movement for
+            prefers-reduced-motion without changing the rendered DOM */}
+        <MotionConfig reducedMotion="user">{children}</MotionConfig>
+      </body>
     </html>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { WhatsAppCta } from "@/components/WhatsAppCta";
 import { formatCop, product } from "@/lib/site";
 
@@ -8,7 +8,6 @@ import { formatCop, product } from "@/lib/site";
 // top per motion-prompts #9; price enters with #16's blur-in (blur 10→0,
 // y 20→0, 1s) — the one loud entrance outside the selector.
 export function PriceBand() {
-  const reduced = useReducedMotion();
   return (
     <section
       id="precio"
@@ -19,11 +18,11 @@ export function PriceBand() {
           Precio único, sin letra menuda
         </p>
         <motion.p
-          initial={reduced ? false : { opacity: 0, y: 20, filter: "blur(10px)" }}
+          initial={{ opacity: 0, y: 20, filter: "blur(10px)" }}
           whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 1, ease: "easeOut" }}
-          className="display mt-4 text-7xl text-tinta md:text-[9rem]"
+          className="rm display mt-4 text-7xl text-tinta md:text-[9rem]"
         >
           {formatCop(product.priceCop)}
         </motion.p>

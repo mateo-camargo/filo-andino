@@ -1,11 +1,14 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import type { ReactNode } from "react";
 
 // motion-prompts pattern #1 — FadeIn wrapper, exact params:
 // viewport once + 50px margin, duration 0.7, ease [0.25, 0.1, 0.25, 1].
-// Reduced motion ⇒ render final state, no tween (house non-negotiable).
+// Reduced-motion handling lives in <MotionConfig reducedMotion="user">
+// (layout.tsx): transform animations are disabled there while the DOM stays
+// IDENTICAL between server and client — branching to a plain <div> here
+// caused a hydration mismatch for reduced-motion users (caught 2026-07-19).
 export function FadeIn({
   children,
   delay = 0,
@@ -21,11 +24,9 @@ export function FadeIn({
   y?: number;
   className?: string;
 }) {
-  const reduced = useReducedMotion();
-  if (reduced) return <div className={className}>{children}</div>;
   return (
     <motion.div
-      className={className}
+      className={`rm ${className ?? ""}`}
       initial={{ opacity: 0, x, y }}
       whileInView={{ opacity: 1, x: 0, y: 0 }}
       viewport={{ once: true, margin: "50px" }}
@@ -37,7 +38,7 @@ export function FadeIn({
 }
 
 // motion-prompts pattern #2 — words-pull-up: split on spaces, each word
-// y 20→0, stagger 0.08s, once.
+// y 20→0, stagger 0.08s, once. Same MotionConfig note as above.
 export function WordsPullUp({
   text,
   className,
@@ -47,15 +48,13 @@ export function WordsPullUp({
   className?: string;
   delay?: number;
 }) {
-  const reduced = useReducedMotion();
   const words = text.split(" ");
-  if (reduced) return <span className={className}>{text}</span>;
   return (
     <span className={`inline-flex flex-wrap ${className ?? ""}`}>
       {words.map((word, i) => (
         <span key={i} className="overflow-hidden pr-[0.25em]">
           <motion.span
-            className="inline-block"
+            className="rm inline-block"
             initial={{ y: "1.1em", opacity: 0 }}
             whileInView={{ y: 0, opacity: 1 }}
             viewport={{ once: true }}

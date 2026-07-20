@@ -53,6 +53,18 @@ body {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
+/* Reduced motion = final state, guaranteed (design-standards rule).
+   .rm sits on every motion-driven element; !important beats the inline
+   opacity/transform that motion applies, so content is always visible
+   even if no animation ever runs. */
+@media (prefers-reduced-motion: reduce) {
+  .rm {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
+
 /* Display type helper — Anton needs tracking room at giant sizes */
 .display {
   font-family: var(--font-display), system-ui, sans-serif;
