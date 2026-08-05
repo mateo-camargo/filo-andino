@@ -15,7 +15,7 @@ const jsonLd = {
   "@type": "Product",
   name: product.name,
   description:
-    "Hacha, martillo, cuchillo, pedernal y silbato en una sola herramienta compacta para camping y ruta.",
+    "Hacha Táctica 7-en-1: hacha, pedernal, silbato, cuchillo, estuche, cortador de cuerdas y cabeza para prillar en una sola herramienta de acero forjado. Compra segura con Wompi, envíos en Colombia.",
   sku: product.sku,
   image: `${site.domain}/media/hero-hacha.jpg`,
   brand: { "@type": "Brand", name: site.brand },

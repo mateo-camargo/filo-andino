@@ -1,15 +1,16 @@
 import { FadeIn } from "@/components/motion-primitives";
 
-// Device: timeline rail — the real 3-step Tier-1 order flow (WhatsApp-centric,
-// ecommerce playbook §0). Steps stagger i*0.1 per motion-prompts #1.
+// Device: timeline rail — the real 3-step Tier-1 order flow (chatbot + Wompi
+// payment links + email, ecommerce playbook §0; pivot 2026-08-05). Steps
+// stagger i*0.1 per motion-prompts #1.
 const steps = [
   {
-    title: "Escríbenos por WhatsApp",
-    copy: "El botón abre el chat con tu pedido ya escrito. Solo envíalo.",
+    title: "Pulsa Comprar",
+    copy: "El botón Comprar abre el pago seguro de Wompi (Nequi, tarjeta o PSE).",
   },
   {
-    title: "Confirma dirección y pago",
-    copy: "En el chat confirmamos disponibilidad, dirección, costo de envío y el método de pago que te sirva.",
+    title: "Cuéntanos tu dirección",
+    copy: "El chat (burbuja abajo a la derecha) o un email a contacto@filoandino.com — te respondemos con envío y guía.",
   },
   {
     title: "Recibe tu hacha",

@@ -6,13 +6,13 @@ const rows = [
   {
     title: "Fuego cuando más lo necesitas",
     copy: "El pedernal de ferrocerio saca chispa con lluvia, viento o frío. Enciende la fogata sin depender de encendedores que fallan mojados.",
-    img: "/media/chispas.jpg",
+    img: "/media/detail-chispas.jpg",
     alt: "Chispas de pedernal encendiendo yesca en el bosque",
   },
   {
     title: "Campamento armado con una sola herramienta",
-    copy: "Corta leña menuda con el filo, clava las estacas con el martillo y deja el cuchillo auxiliar a mano en el mango. Menos peso en la maleta, más resuelto en el monte.",
-    img: "/media/campamento.jpg",
+    copy: "Corta leña menuda con el filo, clava las estacas con la cabeza para prillar y deja el cuchillo auxiliar a mano en el estuche. Menos peso en la mochila, más resuelto en el monte.",
+    img: "/media/lifestyle-campamento.jpg",
     alt: "Campamento en bosque andino al atardecer",
   },
 ];

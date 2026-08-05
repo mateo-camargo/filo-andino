@@ -1,7 +1,7 @@
 "use client";
 
+import { BuyCta } from "@/components/BuyCta";
 import { FadeIn, WordsPullUp } from "@/components/motion-primitives";
-import { WhatsAppCta } from "@/components/WhatsAppCta";
 import { formatCop, product, site } from "@/lib/site";
 
 // Device: oversized-type hero (motion-prompts #1 choreography + #2 giant
@@ -20,7 +20,7 @@ export function Hero() {
             href="#pedir"
             className="hidden text-sm font-semibold text-piedra underline-offset-4 hover:text-hueso hover:underline sm:block"
           >
-            Pedidos por WhatsApp
+            Compra segura con Wompi
           </a>
         </FadeIn>
       </header>
@@ -30,18 +30,18 @@ export function Hero() {
           <h1 className="display text-[17vw] leading-[0.9] text-hueso md:text-[9.5vw]">
             <WordsPullUp text="HACHA TÁCTICA" delay={0.15} />
             <span className="block text-brasa">
-              <WordsPullUp text="5 EN 1" delay={0.35} />
+              <WordsPullUp text="7 EN 1" delay={0.35} />
             </span>
           </h1>
           <FadeIn delay={0.35} y={20}>
             <p className="mt-6 max-w-md text-lg text-piedra">
-              Hacha, martillo, cuchillo, pedernal y silbato en una sola
-              herramienta compacta para camping y ruta.
+              Siete herramientas en un solo cuerpo de acero forjado, negro en su
+              totalidad. 35 cm × 14 cm. Para camping y ruta.
             </p>
           </FadeIn>
           <FadeIn delay={0.5} y={20}>
             <div className="mt-8 flex flex-wrap items-center gap-5">
-              <WhatsAppCta />
+              <BuyCta />
               <span className="text-lg font-semibold text-hueso">
                 {formatCop(product.priceCop)}
                 <span className="ml-2 text-sm font-normal text-piedra">

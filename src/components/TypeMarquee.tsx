@@ -4,8 +4,8 @@ import { useEffect, useRef } from "react";
 
 // Device: oversized-type band. Motion: motion-prompts #4 scroll-driven
 // marquee — two rows, opposite directions, array tripled, offset factor 0.3,
-// passive listener. Reduced motion ⇒ static rows.
-const words = ["HACHA", "MARTILLO", "CUCHILLO", "PEDERNAL", "SILBATO"];
+// passive listener. Reduced motion ⇒ static rows. (Pivot 2026-08-05: 7 functions.)
+const words = ["HACHA", "PEDERNAL", "SILBATO", "CUCHILLO", "ESTUCHE", "CORTADOR", "PRILLAR"];
 const row = [...words, ...words, ...words];
 
 export function TypeMarquee() {

@@ -5,16 +5,18 @@ import { AnimatePresence, motion } from "motion/react";
 import { FadeIn } from "@/components/motion-primitives";
 import { product } from "@/lib/site";
 
-// ⭐ SIGNATURE device (one per site): 5-en-1 function selector.
-// Crossfade adapted from motion-prompts #17 (key-remount fade: opacity 0 +
-// y 8 → 1/0, 0.4s ease-out). Gap logged: no exemplar covers a product
-// function selector — adaptation recorded in the task report.
+// ⭐ SIGNATURE device (one per site): 7-en-1 function selector (pivot 2026-08-05;
+// was 5-en-1). Crossfade adapted from motion-prompts #17 (key-remount fade:
+// opacity 0 + y 8 → 1/0, 0.4s ease-out). Gap logged: no exemplar covers a
+// product function selector — adaptation recorded in the task report.
 const framing: Record<string, string> = {
   hacha: "object-[50%_18%]",
-  martillo: "object-[50%_12%]",
-  cuchillo: "object-[50%_78%]",
   pedernal: "object-[50%_45%]",
   silbato: "object-[50%_38%]",
+  cuchillo: "object-[50%_78%]",
+  estuche: "object-[50%_62%]",
+  cortador: "object-[50%_30%]",
+  cabeza: "object-[50%_12%]",
 };
 
 export function FunctionSelector() {
@@ -45,7 +47,7 @@ export function FunctionSelector() {
         <div className="px-5 py-12 md:px-12 md:py-16">
           <FadeIn>
             <p className="text-sm font-semibold uppercase tracking-widest text-brasa">
-              Una herramienta, cinco trabajos
+              Una herramienta, siete trabajos
             </p>
           </FadeIn>
           <ul className="mt-6">

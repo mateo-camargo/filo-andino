@@ -2,9 +2,9 @@ import { formatCop, product } from "@/lib/site";
 
 // Device: hairline proof strip — REAL facts only (no invented stats).
 const items = [
-  "5 herramientas en 1",
+  `${product.functions.length} funciones en 1`,
   `${formatCop(product.priceCop)} precio único`,
-  "Pedido y pago se confirman por WhatsApp",
+  "Pago seguro Wompi · te respondemos por chat o email",
   "Despacho desde Colombia",
 ];
 

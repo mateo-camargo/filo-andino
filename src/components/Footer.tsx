@@ -1,4 +1,4 @@
-import { orderMessage, site, waLink } from "@/lib/site";
+import { mailLink, site } from "@/lib/site";
 
 export function Footer() {
   return (
@@ -8,8 +8,14 @@ export function Footer() {
           Filo<span className="text-brasa">Andino</span>
         </span>
         <nav className="flex flex-wrap gap-6 text-sm text-piedra">
-          <a href={waLink(orderMessage)} target="_blank" rel="noopener noreferrer" className="hover:text-hueso">
-            WhatsApp
+          <a
+            href={mailLink(
+              "Consulta desde filoandino.com",
+              "Hola, quiero consultar sobre el Hacha Táctica.",
+            )}
+            className="hover:text-hueso"
+          >
+            {site.contactEmail}
           </a>
           <a href="/politicas" className="hover:text-hueso">
             Políticas y retracto
@@ -17,8 +23,8 @@ export function Footer() {
         </nav>
       </div>
       <p className="mt-6 text-xs text-piedra/70">
-        © 2026 {site.brand}. Vendemos en Colombia; el pedido se confirma
-        persona a persona por WhatsApp.
+        © 2026 {site.brand}. Vendemos en Colombia; el pedido se confirma por
+        chat o email y el pago va por link seguro de Wompi.
       </p>
     </footer>
   );

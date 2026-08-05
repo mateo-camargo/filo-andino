@@ -1,11 +1,11 @@
+import { BuyCta } from "@/components/BuyCta";
 import { FadeIn } from "@/components/motion-primitives";
-import { WhatsAppCta } from "@/components/WhatsAppCta";
 
 // Devices: FAQ editorial rows (native <details>, no JS) + split CTA panel.
 const faqs = [
   {
     q: "¿Cómo pago?",
-    a: "Lo confirmamos por WhatsApp: te damos los métodos disponibles para tu ciudad (transferencia o los que apliquen) antes de cerrar el pedido.",
+    a: "Pulsa el botón Comprar y abre el pago seguro de Wompi (Nequi, tarjeta o PSE). El link se abre en una pestaña nueva.",
   },
   {
     q: "¿Cuánto tarda en llegar?",
@@ -13,7 +13,11 @@ const faqs = [
   },
   {
     q: "¿Y si me arrepiento o llega con un problema?",
-    a: "Te responde una persona por el mismo chat. Aplican la garantía y el derecho de retracto de la ley colombiana — el detalle está en nuestras políticas.",
+    a: "Te responde una persona por chat o email. Aplican la garantía y el derecho de retracto de la ley colombiana — el detalle está en nuestras políticas.",
+  },
+  {
+    q: "¿El link de pago ya está listo?",
+    a: "Lo confirmamos por chat o email en cuanto lo habilitas; si el botón muestra “Pendiente”, el link de Wompi para esta referencia aún no se ha publicado.",
   },
 ];
 
@@ -54,12 +58,12 @@ export function FaqCta() {
           </FadeIn>
           <FadeIn delay={0.15}>
             <div className="flex flex-wrap items-center gap-4 md:justify-end">
-              <WhatsAppCta />
+              <BuyCta />
               <a
                 href="#producto"
                 className="rounded-full border-2 border-hueso/40 px-6 py-3 text-base font-semibold text-hueso hover:bg-hueso/10"
               >
-                Ver las 5 funciones
+                Ver las 7 funciones
               </a>
             </div>
           </FadeIn>

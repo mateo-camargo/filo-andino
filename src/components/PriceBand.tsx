@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { WhatsAppCta } from "@/components/WhatsAppCta";
+import { BuyCta } from "@/components/BuyCta";
 import { formatCop, product } from "@/lib/site";
 
 // Device: light kraft band + big real-number moment. Section-overlap rounded
@@ -27,13 +27,12 @@ export function PriceBand() {
           {formatCop(product.priceCop)}
         </motion.p>
         <p className="mx-auto mt-6 max-w-xl text-lg text-tinta/75">
-          Las {product.functions.length} herramientas en un solo cuerpo:{" "}
-          {product.functions.map((f) => f.label.toLowerCase()).join(", ")}. El
-          costo y tiempo de envío a tu ciudad te lo confirmamos en el chat antes
-          de pagar.
+          Las {product.functions.length} funciones en un solo cuerpo de acero
+          forjado. El pago va por link seguro de Wompi; el costo y tiempo de
+          envío a tu ciudad lo confirmamos en el chat antes de pagar.
         </p>
         <div className="mt-8 flex justify-center">
-          <WhatsAppCta label="Preguntar por la mía" />
+          <BuyCta label="Comprar — COP 79.000" />
         </div>
       </div>
     </section>

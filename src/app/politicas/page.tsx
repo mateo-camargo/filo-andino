@@ -23,17 +23,17 @@ export default function Politicas() {
         </h1>
         <div className="mt-8 space-y-6 text-base text-piedra">
           <p>
-            Vendemos a distancia dentro de Colombia y el pedido se confirma por
-            WhatsApp antes de cualquier pago. Como comprador te amparan la
-            garantía legal y el derecho de retracto previstos en el Estatuto
-            del Consumidor colombiano.
+            Vendemos a distancia dentro de Colombia y el pago va por link seguro
+            de Wompi, con confirmación por chat o email antes del despacho. Como
+            comprador te amparan la garantía legal y el derecho de retracto
+            previstos en el Estatuto del Consumidor colombiano.
           </p>
           <p>
             El texto completo de estas políticas (plazos, condiciones y
             procedimiento) está en revisión y se publicará aquí antes del
             lanzamiento de la tienda. Mientras tanto, cualquier duda sobre
-            cambios, garantía o devoluciones se atiende directamente por
-            WhatsApp.
+            cambios, garantía o devoluciones se atiende por chat o escribiendo a
+            contacto@filoandino.com.
           </p>
         </div>
         <a href="/" className="mt-10 inline-block text-sm font-semibold text-brasa hover:underline">
