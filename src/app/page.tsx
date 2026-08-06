@@ -6,6 +6,7 @@ import { HowToOrder } from "@/components/HowToOrder";
 import { ParramoUse } from "@/components/ParramoUse";
 import { PriceBand } from "@/components/PriceBand";
 import { ProofStrip } from "@/components/ProofStrip";
+import { Specs } from "@/components/Specs";
 import { TypeMarquee } from "@/components/TypeMarquee";
 import { UseCaseRows } from "@/components/UseCaseRows";
 import { product, site } from "@/lib/site";
@@ -38,6 +39,7 @@ export default function Home() {
       />
       <Hero />
       <ParramoUse />
+      <Specs />
       <ProofStrip />
       <FunctionSelector />
       <TypeMarquee />

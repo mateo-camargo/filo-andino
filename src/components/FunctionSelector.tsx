@@ -1,86 +1,55 @@
-"use client";
-
-import { useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
 import { FadeIn } from "@/components/motion-primitives";
 import { product } from "@/lib/site";
 
-// ⭐ SIGNATURE device (one per site): 7-en-1 function selector (pivot 2026-08-05;
-// was 5-en-1). Crossfade adapted from motion-prompts #17 (key-remount fade:
-// opacity 0 + y 8 → 1/0, 0.4s ease-out). Gap logged: no exemplar covers a
-// product function selector — adaptation recorded in the task report.
-const framing: Record<string, string> = {
-  hacha: "object-[50%_18%]",
-  pedernal: "object-[50%_45%]",
-  silbato: "object-[50%_38%]",
-  cuchillo: "object-[50%_78%]",
-  estuche: "object-[50%_62%]",
-  cortador: "object-[50%_30%]",
-  cabeza: "object-[50%_12%]",
+// ⭐ SIGNATURE device (one per site): 7-en-1 function grid (pivot 2026-08-05;
+// was a single-image crossfade selector). Now one card per function, image
+// FIRST per Owner feedback 2026-08-05 (Turno 2). Reuses FadeIn only — no new
+// motion patterns. Image map keyed by function id (matches site.ts).
+const FEATURE_IMAGES: Record<
+  "hacha" | "pedernal" | "silbato" | "cuchillo" | "estuche" | "cortador" | "cabeza",
+  string
+> = {
+  hacha: "/media/feat-1-hacha.jpg",
+  pedernal: "/media/feat-2-pedernal.jpg",
+  silbato: "/media/feat-3-silbato.jpg",
+  cuchillo: "/media/feat-4-cuchillo.jpg",
+  estuche: "/media/feat-5-estuche.jpg",
+  cortador: "/media/feat-6-cortador.jpg",
+  cabeza: "/media/feat-7-cabeza.jpg",
 };
 
 export function FunctionSelector() {
-  const [active, setActive] = useState<string>(product.functions[0].id);
-  const current =
-    product.functions.find((f) => f.id === active) ?? product.functions[0];
-
   return (
-    <section id="producto" className="bg-musgo">
-      <div className="grid gap-0 md:grid-cols-2">
-        <div className="relative min-h-[320px] overflow-hidden md:min-h-[560px]">
-          <AnimatePresence mode="wait">
-            <motion.img
-              key={current.id}
-              src="/media/hero-hacha.jpg"
-              alt={`Detalle: ${current.label}`}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.4, ease: "easeOut" }}
-              className={`rm absolute inset-0 h-full w-full scale-110 object-cover ${framing[current.id]}`}
-              loading="lazy"
-            />
-          </AnimatePresence>
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-musgo/70 via-transparent to-transparent" />
-        </div>
+    <section id="producto" className="bg-musgo px-5 py-16 md:px-10 md:py-24">
+      <div className="mx-auto max-w-6xl">
+        <FadeIn>
+          <p className="text-sm font-semibold uppercase tracking-widest text-brasa">
+            Una herramienta, siete trabajos
+          </p>
+          <h2 className="display mt-3 text-3xl text-hueso md:text-5xl">
+            Cada función, a la vista
+          </h2>
+        </FadeIn>
 
-        <div className="px-5 py-12 md:px-12 md:py-16">
-          <FadeIn>
-            <p className="text-sm font-semibold uppercase tracking-widest text-brasa">
-              Una herramienta, siete trabajos
-            </p>
-          </FadeIn>
-          <ul className="mt-6">
-            {product.functions.map((f) => (
-              <li key={f.id} className="hairline border-b">
-                <button
-                  type="button"
-                  onClick={() => setActive(f.id)}
-                  aria-expanded={active === f.id}
-                  className={`display block w-full py-3 text-left text-4xl transition-colors md:text-5xl ${
-                    active === f.id
-                      ? "text-brasa"
-                      : "text-hueso/50 hover:text-hueso"
-                  }`}
-                >
-                  {f.label}
-                </button>
-                {active === f.id && (
-                  <AnimatePresence>
-                    <motion.p
-                      key={f.id}
-                      initial={{ opacity: 0, y: 8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.4, ease: "easeOut" }}
-                      className="rm pb-5 pr-4 text-base text-piedra"
-                    >
-                      {f.copy}
-                    </motion.p>
-                  </AnimatePresence>
-                )}
-              </li>
-            ))}
-          </ul>
+        <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+          {product.functions.map((fn, i) => (
+            <FadeIn key={fn.id} y={20} delay={i * 0.05}>
+              <div className="relative aspect-[3/4] overflow-hidden rounded-sm border border-hueso/10">
+                <img
+                  src={FEATURE_IMAGES[fn.id]}
+                  alt={`${product.name} — ${fn.label}`}
+                  className="absolute inset-0 h-full w-full object-cover"
+                  loading="lazy"
+                  width={860}
+                  height={1147}
+                />
+              </div>
+              <h3 className="mt-4 display text-xl text-hueso md:text-2xl">
+                {fn.label}
+              </h3>
+              <p className="mt-2 text-base text-piedra">{fn.copy}</p>
+            </FadeIn>
+          ))}
         </div>
       </div>
     </section>
