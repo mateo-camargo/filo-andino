@@ -3,6 +3,7 @@ import { Footer } from "@/components/Footer";
 import { FunctionSelector } from "@/components/FunctionSelector";
 import { Hero } from "@/components/Hero";
 import { HowToOrder } from "@/components/HowToOrder";
+import { ParramoUse } from "@/components/ParramoUse";
 import { PriceBand } from "@/components/PriceBand";
 import { ProofStrip } from "@/components/ProofStrip";
 import { TypeMarquee } from "@/components/TypeMarquee";
@@ -17,7 +18,7 @@ const jsonLd = {
   description:
     "Hacha Táctica 7-en-1: hacha, pedernal, silbato, cuchillo, estuche, cortador de cuerdas y cabeza para prillar en una sola herramienta de acero forjado. Compra segura con Wompi, envíos en Colombia.",
   sku: product.sku,
-  image: `${site.domain}/media/hero-hacha.jpg`,
+  image: `${site.domain}/media/hero-hacha.png`,
   brand: { "@type": "Brand", name: site.brand },
   offers: {
     "@type": "Offer",
@@ -36,6 +37,7 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <Hero />
+      <ParramoUse />
       <ProofStrip />
       <FunctionSelector />
       <TypeMarquee />

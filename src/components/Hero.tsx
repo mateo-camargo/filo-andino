@@ -8,7 +8,10 @@ import { formatCop, product, site } from "@/lib/site";
 // words-pull-up). Noise texture per #8 (section variant).
 export function Hero() {
   return (
-    <section className="noise relative overflow-hidden bg-noche">
+    <section className="noise relative overflow-hidden bg-noche bg-[url(/media/paramo-bg.jpg)] bg-cover bg-center">
+      {/* Legibility overlay: anchor the headline on the bright dawn paramo
+          (sits ABOVE the bg image, BELOW the header + grid). */}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-noche/70 via-noche/30 to-transparent" />
       <header className="relative z-10 flex items-center justify-between px-5 py-5 md:px-10">
         <FadeIn y={-20} delay={0} duration={0.6}>
           <span className="display text-xl tracking-wide text-hueso">
@@ -52,14 +55,16 @@ export function Hero() {
           </FadeIn>
         </div>
         <FadeIn delay={0.6} y={30}>
-          <img
-            src="/media/hero-hacha.jpg"
-            alt={`${product.name} sobre suelo de bosque`}
-            width={880}
-            height={1100}
-            className="mx-auto aspect-[4/5] w-full max-w-md rounded-sm border border-hueso/10 object-cover"
-            fetchPriority="high"
-          />
+          <div className="relative z-10">
+            <img
+              src="/media/hero-hacha.png"
+              alt={`${product.name} sobre suelo de bosque`}
+              width={880}
+              height={1100}
+              className="mx-auto aspect-[4/5] w-full max-w-md"
+              fetchPriority="high"
+            />
+          </div>
         </FadeIn>
       </div>
 
