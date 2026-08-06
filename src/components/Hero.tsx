@@ -8,7 +8,7 @@ import { formatCop, product, site } from "@/lib/site";
 // words-pull-up). Noise texture per #8 (section variant).
 export function Hero() {
   return (
-    <section className="noise relative overflow-hidden bg-noche bg-[url(/media/paramo-bg.jpg)] bg-cover bg-center">
+    <section className="noise relative overflow-hidden bg-noche bg-[url(/media/bosque-andino-bg.jpg)] bg-cover bg-center">
       {/* Legibility overlay: anchor the headline on the bright dawn paramo
           (sits ABOVE the bg image, BELOW the header + grid). */}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-noche/70 via-noche/30 to-transparent" />
